@@ -1,0 +1,3 @@
+import http from 'node:http';
+import worker from '../dist/server/index.js';
+http.createServer(async(req,res)=>{try{const u='http://localhost:4173'+req.url;const data=[];for await(const chunk of req)data.push(chunk);const r=await worker.fetch(new Request(u,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(data)}:{})}),{},{waitUntil:p=>p.catch(console.error)});res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()))}catch(e){res.writeHead(500);res.end(String(e))}}).listen(4173,'127.0.0.1',()=>console.log('Local: http://localhost:4173'));

@@ -1,0 +1,1 @@
+CREATE TABLE inquiries (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT, business TEXT, stage TEXT NOT NULL, service TEXT NOT NULL, budget TEXT, timeline TEXT, details TEXT NOT NULL, language TEXT NOT NULL);
