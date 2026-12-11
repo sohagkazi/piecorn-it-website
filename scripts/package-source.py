@@ -5,10 +5,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 root = Path(__file__).resolve().parents[2]
 project = root / 'website'
 files = []
-for folder in ('worker', 'scripts', 'drizzle', '.openai'):
+for folder in ('worker', 'scripts', 'drizzle', '.openai', 'docs'):
     files.extend(path for path in (project / folder).rglob('*') if path.is_file())
-files.extend(project / name for name in ('package.json', 'README.md', '.gitignore'))
-files.extend(root / name for name in ('README.md', 'START-PREVIEW.cmd', 'BUILD-AND-TEST.cmd', 'SETUP-HANDOFF.txt', 'VERIFICATION.txt', 'ASSET-NOTES.txt'))
+files.extend(project / name for name in ('package.json', 'README.md', '.gitignore', '.env.example'))
+files.extend(root / name for name in ('README.md', 'START-PREVIEW.cmd', 'BUILD-AND-TEST.cmd', 'SETUP-HANDOFF.txt', 'VERIFICATION.txt', 'ASSET-NOTES.txt', 'FIRST-FIVE-STATUS.txt'))
 target = root / 'website-source.zip'
 with ZipFile(target, 'w', compression=ZIP_DEFLATED) as archive:
     for path in files:

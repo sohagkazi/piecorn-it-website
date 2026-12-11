@@ -1,0 +1,1 @@
+CREATE TABLE notification_outbox (inquiry_id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at INTEGER NOT NULL DEFAULT 0, locked_until INTEGER NOT NULL DEFAULT 0, first_attempt_at INTEGER, last_error TEXT, provider_id TEXT, accepted_at TEXT);

@@ -1,5 +1,17 @@
 # Piecorn IT — website source
 
+## First five improvements — current status
+
+- Approved phone/WhatsApp: 01322-088080. Approved public/notification email: piecornitsolutions@gmail.com.
+- Package names and prices persist into the short inquiry form. The server records the canonical package price; client-submitted price fields are ignored.
+- Primary fields are name, phone, service and project details. Package is optional; extra business information is collapsed by default. Consent is required.
+- Package quantities and commercial terms are in `docs/PACKAGE-DRAFT-REVIEW.md` for owner review. They are **not approved or published as promises**. Public cards show the topics to confirm in a proposal.
+- No approved real client materials were supplied. Three clearly labeled concept demos now have detail pages. See `docs/REAL-PROJECT-CHECKLIST.md`.
+- Notifications have a durable outbox, bounded retry logic and optional protected owner operations. **Live email sending is not enabled** until a sending API key and verified sender are configured. Queue retries run on new submissions or an owner operation; no timer is configured. See `docs/LEAD-NOTIFICATIONS.md`.
+- `worker/business.js` controls contact details, package scope and approved project content. `worker/business-ui.js` renders the short form and work examples. `worker/leads.js` implements storage and notification processing.
+
+Build and tests now cover 34 localized routes plus package integrity, duplicate submission prevention, consent timestamps, Bengali phone input, authorization and mocked notification retry. Test emails are never sent externally.
+
 Bangla-first bilingual agency website, rendered by a Cloudflare Worker with D1 inquiry storage. Node.js 24+ is required for local development. No npm dependencies are needed.
 
 ## Run locally

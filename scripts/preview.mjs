@@ -11,7 +11,7 @@ for(const name of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')).sort(
   database.exec('BEGIN');
   try{database.exec(await readFile('drizzle/'+name,'utf8'));database.prepare('INSERT INTO local_migrations(name) VALUES (?)').run(name);database.exec('COMMIT')}catch(error){database.exec('ROLLBACK');throw error}
 }
-const DB={prepare(sql){let args=[];return {bind(...values){args=values;return this},async first(){return database.prepare(sql).get(...args)},async run(){return database.prepare(sql).run(...args)}}},async batch(statements){return Promise.all(statements.map(statement=>statement.run()))}};
+const DB={prepare(sql){let args=[];return {bind(...values){args=values;return this},async first(){return database.prepare(sql).get(...args)},async all(){return {results:database.prepare(sql).all(...args)}},async run(){return database.prepare(sql).run(...args)}}},async batch(statements){database.exec('BEGIN');try{const results=await Promise.all(statements.map(statement=>statement.run()));database.exec('COMMIT');return results}catch(e){database.exec('ROLLBACK');throw e}}};
 const server=http.createServer(async(req,res)=>{try{
   const body=[];let size=0;
   for await(const chunk of req){size+=chunk.length;if(size>16000){res.writeHead(413);res.end('Request too large');return}body.push(chunk)}
