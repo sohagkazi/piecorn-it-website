@@ -1,2 +1,7 @@
 dist/
 site.tar.gz
+.local/
+*.tar.gz
+.env
+.env.*
+!.env.example

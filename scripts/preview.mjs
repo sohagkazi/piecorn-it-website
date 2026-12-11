@@ -1,3 +1,25 @@
 import http from 'node:http';
 import worker from '../dist/server/index.js';
-http.createServer(async(req,res)=>{try{const u='http://localhost:4173'+req.url;const data=[];for await(const chunk of req)data.push(chunk);const r=await worker.fetch(new Request(u,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(data)}:{})}),{},{waitUntil:p=>p.catch(console.error)});res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()))}catch(e){res.writeHead(500);res.end(String(e))}}).listen(4173,'127.0.0.1',()=>console.log('Local: http://localhost:4173'));
+import {DatabaseSync} from 'node:sqlite';
+import {mkdir,readFile,readdir} from 'node:fs/promises';
+const port=Number(process.env.PIECORN_PREVIEW_PORT||4173);
+await mkdir('.local',{recursive:true});
+const database=new DatabaseSync('.local/inquiries.sqlite');
+database.exec('CREATE TABLE IF NOT EXISTS local_migrations (name TEXT PRIMARY KEY)');
+for(const name of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')).sort()){
+  if(database.prepare('SELECT name FROM local_migrations WHERE name=?').get(name))continue;
+  database.exec('BEGIN');
+  try{database.exec(await readFile('drizzle/'+name,'utf8'));database.prepare('INSERT INTO local_migrations(name) VALUES (?)').run(name);database.exec('COMMIT')}catch(error){database.exec('ROLLBACK');throw error}
+}
+const DB={prepare(sql){let args=[];return {bind(...values){args=values;return this},async first(){return database.prepare(sql).get(...args)},async run(){return database.prepare(sql).run(...args)}}},async batch(statements){return Promise.all(statements.map(statement=>statement.run()))}};
+const server=http.createServer(async(req,res)=>{try{
+  const body=[];let size=0;
+  for await(const chunk of req){size+=chunk.length;if(size>16000){res.writeHead(413);res.end('Request too large');return}body.push(chunk)}
+  const host=req.headers.host||'localhost:'+port;
+  const headers=new Headers(req.headers);headers.set('cf-connecting-ip',req.socket.remoteAddress||'local');
+  const request=new Request('http://'+host+req.url,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(body)}:{})});
+  const result=await worker.fetch(request,{DB},{waitUntil:p=>p.catch(error=>console.error('Local background task failed',error.message))});
+  res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));
+}catch(error){console.error(error);res.writeHead(500,{'Content-Type':'text/plain'});res.end('Local preview error')}});
+server.listen(port,'127.0.0.1',()=>console.log('Local: http://localhost:'+port+'/bn/\nLocal form storage: .local/inquiries.sqlite (separate from hosted database)'));
+server.on('error',error=>{console.error('Preview could not start:',error.message);process.exitCode=1});
