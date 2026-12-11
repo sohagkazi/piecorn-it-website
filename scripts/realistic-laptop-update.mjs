@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+let source=await readFile('worker/index.js','utf8');
+source=source.replace('<span>বাংলাদেশ / BANGLADESH</span>','');
+source=source.replace('<div class="mock-site"><div class="mock-nav">','<div class="mock-site"><div class="mock-nav">');
+source=source.replace('<div class="mock-hero"><div class="mock-copy">','<div class="screen-content"><div class="mock-hero"><div class="mock-copy">');
+source=source.replace('<span><i>01</i>Business strategy</span><span><i>02</i>Digital operations</span><span><i>03</i>Sustainable growth</span>','<span><i>PLAN</i>Business strategy</span><span><i>CONNECT</i>Digital operations</span><span><i>GROW</i>Sustainable growth</span>');
+source=source.replace('</div></div></div><div class="laptop-chin">','</div><div class="mock-case"><div><span>BUILT AROUND YOUR BUSINESS</span><strong>Good strategy.<br>Better execution.</strong><p>From the first conversation to the next milestone.</p></div><div class="mock-case-graphic"><span></span><span></span><span></span><span></span></div></div></div></div></div><div class="screen-reflection"></div><div class="preview-cursor"><svg width="17" height="20" viewBox="0 0 17 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 2 16 6 12 9 19 12 17 9 11 15 11Z" fill="#142f29" stroke="white" stroke-width="1.5"/></svg></div></div><div class="laptop-chin">');
+source=source.replace('<div class="laptop-base"><span></span></div>','<div class="laptop-deck"><div class="keyboard-grid">'+Array.from({length:48},()=>'<i></i>').join('')+'</div><div class="trackpad"></div></div><div class="laptop-base"><span></span></div>');
+source=source.replace('</aside></div></section><div class="strip">','<button class="preview-motion-toggle" type="button" aria-pressed="false">${t(\'প্রিভিউ থামান\',\'Pause preview\')}</button></aside></div></section><div class="strip">');
+await writeFile('worker/index.js',source);

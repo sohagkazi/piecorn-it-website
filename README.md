@@ -39,6 +39,7 @@ The tests check all 28 localized pages, internal links, canonical metadata, data
 | `worker/modern.css` | Modern hero, cards, hover and ambient motion |
 | `worker/all-pages.css` | Shared interior headers, packages, portfolio, articles, privacy, contact and mobile layouts |
 | `worker/laptop.css` | Transparent PNG emblem positioning and responsive HTML/CSS laptop concept |
+| `worker/realistic-laptop.css` | Device materials, keyboard, trackpad, screen scroll, cursor and pause/resume motion |
 | `worker/app.js` | Reveal animations, desktop pointer effects, mobile navigation, language-aware form and analytics hooks |
 
 CSS files are applied in the order above. Reduced-motion preferences are respected. Pointer effects only run for fine pointers. All interior pages share animated navy headers, breadcrumbs and the same controls. Form fields use at least 16px text on mobile. Package and portfolio grids collapse at tablet and mobile breakpoints.
