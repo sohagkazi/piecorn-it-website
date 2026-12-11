@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node scripts/test.mjs && node scripts/test-leads.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-leads.mjs && node scripts/test-cms.mjs",
     "dev": "node scripts/preview.mjs"
   }
 }

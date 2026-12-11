@@ -1,3 +1,7 @@
+# Orders and content administration
+
+See [the Bangla admin guide](docs/ADMIN-GUIDE.md) for orders, content publishing and deployment notes. Public content now reads D1 CMS overrides; source files supply starter defaults only. Public order requests persist to the separate `orders` table.
+
 # Piecorn IT — website source
 
 ## First five improvements — current status
@@ -35,7 +39,7 @@ npm run validate
 npm test
 ```
 
-The tests check all 28 localized pages, internal links, canonical metadata, database submission, validation, consent, spam rejection and rate limiting. The build embeds the supplied JPEG and compiles application sources into `dist/server/index.js`. `dist/drizzle` contains hosting migrations. Always edit source files rather than `dist/`.
+The tests check 34 baseline localized pages plus dynamic CMS and order routes, internal links, canonical metadata, database submission, validation, consent, spam rejection and rate limiting. The build embeds the transparent PNG logo and compiles application sources into `dist/server/index.js`. `dist/drizzle` contains hosting migrations. Always edit source files rather than `dist/`.
 
 ## Edit content and appearance
 

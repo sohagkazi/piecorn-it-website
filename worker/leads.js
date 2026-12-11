@@ -1,3 +1,4 @@
+import {readSite} from './catalog.js';
 import {business,packageTerms} from './business.js';
 import {monthlyPackages} from './content.js';
 const leadJSON=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
@@ -24,14 +25,15 @@ export async function processLeadNotifications(env,limit=5){
  return {configured:true,accepted,attempted};
 }
 export async function handleInquiry(request,env,ctx){
+ let site;try{site=await readSite(env)}catch{return leadJSON({error:'Service unavailable'},503)}const {monthlyPackages}=site;
  let data;const bn=request.headers.get('accept-language')?.startsWith('bn');
  try{const length=Number(request.headers.get('content-length')||0);if(length>15000)return leadJSON({error:bn?'অনুরোধটি অনেক বড়।':'Request too large.'},413);const raw=await request.text();if(raw.length>15000)return leadJSON({error:'Request too large.'},413);data=JSON.parse(raw);if(!data||typeof data!=='object'||Array.isArray(data))throw Error()}catch{return leadJSON({error:bn?'সঠিক তথ্য পাঠান।':'Invalid request.'},400)}
  const local=data.language!=='en',error=(a,b,status=400)=>leadJSON({error:local?a:b},status),clean=k=>shortText(data,k);
  if(request.headers.get('origin')!==new URL(request.url).origin)return error('অননুমোদিত অনুরোধ।','Request origin is not allowed.',403);
  if(clean('website')||!Number.isFinite(Number(data.started))||Date.now()-Number(data.started)<1500)return error('আবার চেষ্টা করুন।','Please try again.');
- const phone=normalizedPhone(clean('phone')),packageId=clean('package'),hasPackage=Object.hasOwn(monthlyPackages,packageId),service=hasPackage?packageId:clean('service'),stage=clean('stage'),preference=clean('contactPreference')||'phone',key=clean('submissionKey')||crypto.randomUUID();
+ const phone=normalizedPhone(clean('phone')),packageId=clean('package'),hasPackage=Object.hasOwn(monthlyPackages,packageId),service=hasPackage?(site.packages.find(p=>p.id===packageId)?.serviceId||packageId):clean('service'),stage=clean('stage'),preference=clean('contactPreference')||'phone',key=clean('submissionKey')||crypto.randomUUID();
  if(packageId&&!hasPackage)return error('সঠিক প্যাকেজ বেছে নিন।','Choose a valid package.');
- if(!clean('name')||clean('name').length>200||!/^\+?[0-9]{7,15}$/.test(phone)||!['web','marketing','branding','automation','unsure'].includes(service)||!['','new','growing'].includes(stage)||!['phone','whatsapp','email'].includes(preference)||clean('details').length<10||clean('details').length>4000||data.consent!=='yes'||['email','business','budget','timeline'].some(k=>clean(k).length>200)||!/^[-a-zA-Z0-9]{8,80}$/.test(key)||(clean('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean('email')))||(preference==='email'&&!clean('email')))return error('নাম, সঠিক ফোন, সার্ভিস, সম্মতি ও অন্তত ১০ অক্ষরের বিবরণ দিন। ইমেইলে যোগাযোগ চাইলে ইমেইলও দিন।','Provide a name, valid phone, service, consent and at least 10 characters of details. Supply an email if you prefer email contact.');
+ if(!clean('name')||clean('name').length>200||!/^\+?[0-9]{7,15}$/.test(phone)||![...site.services.map(s=>s.id),'unsure'].includes(service)||!['','new','growing'].includes(stage)||!['phone','whatsapp','email'].includes(preference)||clean('details').length<10||clean('details').length>4000||data.consent!=='yes'||['email','business','budget','timeline'].some(k=>clean(k).length>200)||!/^[-a-zA-Z0-9]{8,80}$/.test(key)||(clean('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean('email')))||(preference==='email'&&!clean('email')))return error('নাম, সঠিক ফোন, সার্ভিস, সম্মতি ও অন্তত ১০ অক্ষরের বিবরণ দিন। ইমেইলে যোগাযোগ চাইলে ইমেইলও দিন।','Provide a name, valid phone, service, consent and at least 10 characters of details. Supply an email if you prefer email contact.');
  if(!env.DB)return error('ফর্মটি সাময়িকভাবে বন্ধ। ফোন বা WhatsApp-এ যোগাযোগ করুন।','The form is temporarily unavailable. Please call or use WhatsApp.',503);
  try{
   const existing=await env.DB.prepare('SELECT id FROM inquiries WHERE submission_key=?').bind(key).first();if(existing)return leadJSON({id:existing.id,saved:true,duplicate:true},200);

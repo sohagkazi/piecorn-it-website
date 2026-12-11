@@ -1,0 +1,1 @@
+CREATE TABLE cms_content (kind TEXT NOT NULL, slug TEXT NOT NULL, draft_json TEXT NOT NULL, published_json TEXT, state TEXT NOT NULL DEFAULT 'draft', revision INTEGER NOT NULL DEFAULT 1, sort_order INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL, updated_by TEXT NOT NULL, PRIMARY KEY(kind,slug));

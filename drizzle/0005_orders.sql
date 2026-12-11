@@ -1,0 +1,3 @@
+CREATE TABLE orders (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, customer_name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', business_name TEXT NOT NULL DEFAULT '', details TEXT NOT NULL, item_kind TEXT NOT NULL, item_slug TEXT NOT NULL, item_snapshot TEXT NOT NULL, price_amount INTEGER, currency TEXT NOT NULL DEFAULT 'BDT', billing_period TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', admin_notes TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 1, consent_at TEXT NOT NULL, submission_key TEXT NOT NULL UNIQUE);
+--> statement-breakpoint
+CREATE INDEX orders_created_status ON orders(status,created_at);
