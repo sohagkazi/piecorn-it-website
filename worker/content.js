@@ -1,3 +1,8 @@
+export const monthlyPackages = {
+  web: { monthlyBDT: 5000, badge: 'LAUNCH' },
+  marketing: { monthlyBDT: 10000, badge: 'GROW' },
+  automation: { monthlyBDT: 15000, badge: 'LAUNCH' }
+};
 export const services = [
 {id:'web',name:['Web & IT Solutions','Web & IT Solutions'],tag:['আপনার ব্যবসার ডিজিটাল ঠিকানা','A digital home for your business'],desc:['দ্রুত, মোবাইলবান্ধব ওয়েবসাইট—যা আপনার কাজ বোঝায় এবং গ্রাহককে যোগাযোগ করতে সাহায্য করে।','Fast, mobile-friendly websites that explain your business and turn interest into inquiries.'],items:['Business websites & landing pages','WordPress & e-commerce','Domain, hosting & maintenance'],who:['নতুন উদ্যোক্তা, দোকান ও সেবাভিত্তিক ব্যবসা','Founders, retailers and service businesses'],need:['লোগো, সার্ভিসের তথ্য, পণ্যের ছবি ও ডোমেইন অ্যাক্সেস','Logo, service details, product images and domain access']},
 {id:'marketing',name:['Digital Marketing','Digital Marketing'],tag:['সঠিক মানুষের কাছে পৌঁছান','Reach the right customers'],desc:['Meta Ads, Google Ads ও SEO দিয়ে প্রাসঙ্গিক মানুষের কাছে পৌঁছান। ট্র্যাকিং দিয়ে বুঝুন কোন কাজটি ফল দিচ্ছে।','Reach relevant audiences through Meta Ads, Google Ads and SEO. Use tracking to understand what works.'],items:['Meta Ads & Google Ads','SEO & content strategy','Social media, tracking & reporting'],who:['চলমান ব্যবসা যাদের নিয়মিত লিড দরকার','Growing businesses that need a consistent lead pipeline'],need:['বিজ্ঞাপন অ্যাকাউন্ট, লক্ষ্য, আগের রিপোর্ট ও আলাদা মিডিয়া বাজেট','Ad account access, goals, past reports and a separate media budget']},

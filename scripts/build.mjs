@@ -1,5 +1,5 @@
 import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
-const content=await readFile('worker/content.js','utf8');let src=await readFile('worker/index.js','utf8');src=src.replace("import { services, articles } from './content.js';",content.replaceAll('export const','const'));
+const content=await readFile('worker/content.js','utf8');let src=await readFile('worker/index.js','utf8');src=src.replace("import { services, articles, monthlyPackages } from './content.js';",content.replaceAll('export const','const'));
 const styleFiles=['style.css','motion.css','editorial.css','modern.css','all-pages.css','laptop.css','realistic-laptop.css'];
 src=src.replace('/*CSS*/',JSON.stringify((await Promise.all(styleFiles.map(file=>readFile('worker/'+file,'utf8')))).join('\n'))).replace('/*APP*/',JSON.stringify(await readFile('worker/app.js','utf8')));
 src=src.replace('/*LOGO*/',JSON.stringify((await readFile('worker/assets/piecorn-logo-transparent.png')).toString('base64')));

@@ -30,7 +30,7 @@ The tests check all 28 localized pages, internal links, canonical metadata, data
 | File | Purpose |
 | --- | --- |
 | `worker/index.js` | Page templates, packages, demos, inquiry API, SEO and production domain |
-| `worker/content.js` | Services and articles; localized fields use `[Bangla, English]` |
+| `worker/content.js` | Services, articles and `monthlyPackages` pricing (BDT per month); localized fields use `[Bangla, English]` |
 | `worker/assets/piecorn-logo-transparent.png` | Transparent PNG used by the website |
 | `worker/assets/piecorn-logo.jpg` | Original supplied logo retained as reference |
 | `worker/style.css` | Base layout |

@@ -1,0 +1,13 @@
+import {readFile,writeFile} from 'node:fs/promises';
+let s=await readFile('worker/index.js','utf8');
+s=s.replace("import { services, articles } from './content.js';","import { services, articles, monthlyPackages } from './content.js';");
+s=s.replace('প্রয়োজন অনুযায়ী কাজের পরিধি। প্রতিটি প্যাকেজে কাস্টম কোট।','আপনার ব্যবসার প্রয়োজন অনুযায়ী মাসিক প্যাকেজ বেছে নিন। কাজের পরিধি ও শুরুর পরিকল্পনা নিয়ে আমাদের সঙ্গে কথা বলুন।');
+s=s.replace('Flexible scope around your needs. Every solution is quoted individually.','Choose a monthly package for your business. Talk to us about scope and your plan for getting started.');
+const old='<span class="badge">${x[5]===\'new\'?\'LAUNCH\':x[4]===\'automation\'?\'AUTOMATE\':\'GROW\'}</span><h3>${x[0]}</h3>';
+const replacement='<span class="badge">${monthlyPackages[x[4]].badge}</span><h3>${x[0]}</h3><p class="package-price"><strong>${t(\'৳\',\'Tk \')}${new Intl.NumberFormat(en?\'en-US\':\'bn-BD\').format(monthlyPackages[x[4]].monthlyBDT)}</strong><span> / ${t(\'মাস\',\'month\')}</span></p>';
+if(!s.includes(old))throw Error('Package markup not found');
+s=s.replace(old,replacement);
+const start=s.indexOf("else if(r==='/solutions')"),end=s.indexOf("else if(r==='/portfolio')",start);
+const part=s.slice(start,end).replace("btn(t('কাস্টম কোট নিন','Get a custom quote')","btn(t('প্যাকেজ নিয়ে কথা বলুন','Discuss this package')");
+s=s.slice(0,start)+part+s.slice(end);
+await writeFile('worker/index.js',s);
