@@ -16,3 +16,15 @@ for(const el of document.querySelectorAll('.service-card,.brand-editorial')){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('nav').classList.remove('open');$('[data-menu]').setAttribute('aria-expanded','false')}});
 document.querySelector('[data-menu]').onclick=()=>{const n=$('nav');n.classList.toggle('open');$('[data-menu]').setAttribute('aria-expanded',n.classList.contains('open'))};
 document.querySelectorAll('[data-event]').forEach(a=>a.onclick=()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:a.dataset.event,language:lang?'en':'bn',destination:a.href})});
+// Tap feedback never captures the pointer or prevents page scrolling.
+const touchPreview=document.querySelector('.brand-editorial');
+if(touchPreview){
+ let tapStart=null,tapTimer=0;
+ const clearTap=()=>{clearTimeout(tapTimer);touchPreview.classList.remove('touch-active');tapStart=null};
+ function animateTap(x,y){if(reduced.matches||touchPreview.classList.contains('preview-paused'))return;clearTap();const rect=touchPreview.getBoundingClientRect();touchPreview.style.setProperty('--tap-x',(x??rect.left+rect.width/2)-rect.left+'px');touchPreview.style.setProperty('--tap-y',(y??rect.top+rect.height/2)-rect.top+'px');requestAnimationFrame(()=>{if(reduced.matches||touchPreview.classList.contains('preview-paused'))return;touchPreview.classList.add('touch-active');tapTimer=setTimeout(clearTap,850)})}
+ touchPreview.addEventListener('pointerdown',event=>{if(event.target.closest('button,a,input,select,textarea')||!(event.pointerType==='touch'||event.pointerType==='pen'||window.matchMedia('(max-width:760px)').matches))return;tapStart={x:event.clientX,y:event.clientY,time:Date.now(),id:event.pointerId}}, {passive:true});
+ touchPreview.addEventListener('pointermove',event=>{if(tapStart&&event.pointerId===tapStart.id&&Math.hypot(event.clientX-tapStart.x,event.clientY-tapStart.y)>12)tapStart=null},{passive:true});
+ touchPreview.addEventListener('pointerup',event=>{const start=tapStart;tapStart=null;if(start&&start.id===event.pointerId&&Date.now()-start.time<650&&Math.hypot(event.clientX-start.x,event.clientY-start.y)<12)animateTap(event.clientX,event.clientY)},{passive:true});
+ touchPreview.addEventListener('pointercancel',()=>{tapStart=null},{passive:true});window.addEventListener('scroll',()=>{tapStart=null},{passive:true});reduced.addEventListener('change',clearTap);touchPreview.querySelector('.preview-motion-toggle')?.addEventListener('click',clearTap);
+ const tapButton=document.createElement('button');tapButton.type='button';tapButton.className='preview-touch-action';tapButton.textContent=t('টাচ করে প্রিভিউ নড়ান','Tap to animate preview');tapButton.addEventListener('click',()=>animateTap());touchPreview.querySelector('.preview-motion-toggle')?.before(tapButton)
+}
