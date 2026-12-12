@@ -21,3 +21,13 @@ const list=await(await admin('rooms')).json();assert.equal(list.items[0].message
 const vault=await PCrypto.seal(owner,'local-qa-passphrase-not-a-user-secret');assert(!JSON.stringify(vault).includes(owner.privateKey.d));const restored=await PCrypto.unseal(vault,'local-qa-passphrase-not-a-user-secret');assert.equal(await PCrypto.fingerprint(restored.publicKey),keyId);await assert.rejects(()=>PCrypto.unseal(vault,'incorrect-passphrase'));await assert.rejects(()=>PCrypto.unseal({...vault,iterations:1},'local-qa-passphrase-not-a-user-secret'));
 for(let i=0;i<43;i++)assert.equal((await guest(roomId,token,await PCrypto.encrypt(visitorKey,roomId,'visitor','Rate limit test '+i))).status,201);assert.equal((await guest(roomId,token,await PCrypto.encrypt(visitorKey,roomId,'visitor','Too many messages'))).status,429);
 console.log('PASS: ECDH/HKDF/AES-GCM two-way encrypted exchange, authentication and room isolation, role binding, tamper/wrong-key rejection, unique IVs, canonical metadata, no plaintext/private key storage, idempotency, rate limit, close/reopen and encrypted vault backup.');
+
+assert.equal((await call('/api/admin/chat/notifications')).status,403);
+assert.equal((await call('/api/admin/chat/rooms/'+roomId+'/read',{seq:1})).status,403);
+let alerts=await(await admin('notifications')).json();assert(alerts.total>0);assert(!JSON.stringify(alerts).includes('ciphertext'));
+const lastSeq=db.prepare('SELECT max(seq) seq FROM chat_messages WHERE room_id=?').get(roomId).seq;
+assert.equal((await admin('rooms/'+roomId+'/read',{seq:lastSeq+100})).status,400);
+assert.equal((await admin('rooms/'+roomId+'/read',{seq:lastSeq})).status,200);
+assert.equal((await(await admin('notifications')).json()).total,0);
+await admin('rooms/'+roomId+'/read',{seq:0});assert.equal(db.prepare('SELECT last_read_seq FROM chat_read_state WHERE room_id=?').get(roomId).last_read_seq,lastSeq);
+console.log('PASS: authenticated unread totals, metadata only, bounded monotonic durable read cursor.');

@@ -35,3 +35,11 @@ HTTPS, পরিবেশিত ওয়েবসাইটের JavaScript এব
 `npm test`-এ আসল Web Crypto দিয়ে দুই দিকের বার্তা, authentication, room isolation, tampering, ভুল key, encrypted backup, duplicate message, বন্ধ/খোলা কথোপকথন ও rate limit পরীক্ষা আছে। `.local`-এর runtime database, পরীক্ষার private keys বা synthetic conversations source package-এ রাখা যাবে না।
 
 Reference: [MDN deriveKey](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey), [AES-GCM parameters](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams), [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+## অ্যাডমিন নোটিফিকেশন ও অপঠিত মেসেজ
+
+অর্ডার, কনটেন্ট বা চ্যাট—অ্যাডমিনের যেকোনো বিভাগ খোলা থাকলে প্রায় ৪ সেকেন্ড পরপর অপঠিত মেসেজের হিসাব আসে। চ্যাট ট্যাবের ব্যাজ, পেজের শিরোনাম ও উপরের বারে মোট অপঠিত সংখ্যা থাকে; চ্যাট তালিকায় আলাদা কথোপকথনের সংখ্যাও থাকে। নতুন মেসেজে প্যানেলের ভেতরে নোটিফিকেশন দেখায়। এতে বার্তার লেখা বা অন্য ব্যক্তিগত তথ্য প্রকাশ হয় না।
+
+প্রতি পেজ খোলার পর **সাউন্ড চালু করুন** বাটন একবার চাপুন। তখন একটি পরীক্ষামূলক টোন বাজবে। ব্রাউজার/ডিভাইস মিউট বা অডিও স্থগিত থাকলে শব্দ শোনা যাবে না। অ্যাডমিন পেজ বন্ধ থাকলে এই সংস্করণে push/background notification নেই; ব্যাকগ্রাউন্ড ট্যাবে ব্রাউজার সময়সূচি ধীর করতে পারে।
+
+আনলক করা কথোপকথন সক্রিয় দৃশ্যমান উইন্ডোতে খোলা হলে লোড হওয়া বার্তা পড়া হিসেবে সংরক্ষিত হয়। শুধু তালিকা বা নোটিফিকেশন দেখলে পড়া হয় না। সার্ভারের read cursor সামনে এগোয়, পুরোনো read request নতুন মেসেজকে ভুল করে পড়া বানায় না। এই সাইটের একক অ্যাডমিন ইনবক্সের read status সব অ্যাডমিন ব্রাউজারে শেয়ার হয়।

@@ -10,7 +10,7 @@ src=src.replace('/*CSS*/',JSON.stringify((await Promise.all(styleFiles.map(file=
 src=src.replace('/*ADMIN_CSS*/',JSON.stringify((await readFile('worker/admin-refined.css','utf8'))+'\n'+(await readFile('worker/chat.css','utf8'))));
 const cryptoUI=(await readFile('worker/chat-crypto.js','utf8'))+'\n'+(await readFile('worker/chat-ui.js','utf8'));
 src=src.replace('/*VISITOR_CHAT_APP*/',JSON.stringify(cryptoUI+'\n'+await readFile('worker/chat-visitor.js','utf8')));
-src=src.replace('/*ADMIN_CHAT_APP*/',JSON.stringify(cryptoUI+'\n'+await readFile('worker/chat-admin.js','utf8')));
+src=src.replace('/*ADMIN_CHAT_APP*/',JSON.stringify(cryptoUI+'\n'+await readFile('worker/chat-admin.js','utf8')+'\n'+await readFile('worker/chat-alerts.js','utf8')));
 src=src.replace('/*ADMIN_APP*/',JSON.stringify(await readFile('worker/admin-app.js','utf8')));
 src=src.replace('/*APP_EXTRA*/','');
 src=src.replace('/*LOGO*/',JSON.stringify((await readFile('worker/assets/piecorn-logo-small.png')).toString('base64')));
