@@ -1,0 +1,87 @@
+.work-showcase { background: #eef5fa; }
+.work-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-block-end: clamp(24px, 4vw, 44px);
+}
+.work-heading h2, .work-heading p { margin: 0; }
+.work-heading p { margin-block-start: .65rem; color: #435b73; }
+.work-heading .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 30px); }
+.work-tile {
+  min-width: 0;
+  border: 1px solid #cadce9;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px #1236580b;
+}
+.work-tile-link { display: flex; flex-direction: column; height: 100%; border-radius: inherit; }
+.work-tile-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 2.6vw, 30px); }
+.work-tile-copy h2, .work-tile-copy h3 { font-size: clamp(1.38rem, 2.1vw, 1.8rem); margin: 0; }
+.work-tile-copy p { color: #435b73; margin: .65rem 0; }
+.work-tile-copy .text-link { margin-top: auto; padding-top: 1rem; }
+.work-meta, .work-tile-copy .work-meta { color: #215a6f; font-size: .86rem; font-weight: 700; margin: 0 0 .65rem; }
+.case-art {
+  --cover-bg: #cfe5f0;
+  --cover-ink: #153c56;
+  --cover-tile: #e4f0f8;
+  aspect-ratio: 8 / 5;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 5%, 36px);
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+  background: radial-gradient(ellipse at 80% 5%, #ffffff8a, transparent 68%), var(--cover-bg);
+}
+.case-art-store { --cover-bg: #dfcfb1; --cover-ink: #51412e; --cover-tile: #eee4d4; }
+.case-art-workflow { --cover-bg: #c9cfed; --cover-ink: #393e72; --cover-tile: #e8e9f7; }
+.case-window {
+  width: min(100%, 570px);
+  border: 1px solid #ffffffc4;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--cover-ink);
+  box-shadow: 0 14px 32px #14283e26;
+  transition: transform .32s ease;
+}
+.case-window-bar { display: flex; gap: 4px; padding: 9px 12px; border-bottom: 1px solid var(--cover-tile); }
+.case-window-bar i { width: 5px; height: 5px; border-radius: 50%; background: var(--cover-ink); opacity: .45; }
+.case-window-content { padding: clamp(10px, 5%, 28px); }
+.case-window-content > strong { display: block; font-size: clamp(1rem, 2.1vw, 1.55rem); line-height: 1.25; }
+.case-window-content > p { margin: .2rem 0 .65rem; font-size: clamp(.7rem, 1.25vw, .95rem); }
+.case-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.case-preview-grid > div { min-width: 0; border-radius: 6px; padding: 6px; background: var(--cover-tile); }
+.case-preview-grid span {
+  display: block;
+  height: clamp(16px, 3.5vw, 38px);
+  border-radius: 4px;
+  background: linear-gradient(145deg, var(--cover-bg), #ffffffcc);
+}
+.case-art-store .case-preview-grid span { background: radial-gradient(ellipse at 50% 70%, #a08661 0 24%, transparent 25%), #f8f1e5; }
+.case-art-workflow .case-preview-grid span { height: 12px; background: linear-gradient(90deg, #8992c9 0 38%, #f7f7fd 38%); }
+.case-preview-grid b { display: block; margin-top: 4px; font-size: clamp(.58rem, 1vw, .79rem); line-height: 1.4; overflow-wrap: anywhere; }
+.case-art-image { padding: 0; }
+.case-art-image img { width: 100%; height: 100%; object-fit: cover; }
+.work-detail .case-art { aspect-ratio: auto; min-height: clamp(210px, 39vw, 430px); border-radius: 20px; }
+.work-detail .case-art-image { min-height: 0; }
+.work-detail .case-art-image img { height: auto; max-height: 600px; object-fit: contain; }
+.work-detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, .48fr); align-items: start; gap: clamp(25px, 5vw, 64px); margin-top: clamp(26px, 5vw, 60px); }
+.work-scope h2 { margin-top: 0; }
+.work-scope ul { padding-inline-start: 1.35em; }
+.work-scope li + li { margin-top: .75rem; }
+.work-next .text-link { display: block; }
+.work-next .btn { margin-top: 14px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-tile-link:hover .case-window { transform: translateY(-5px); }
+  .work-tile-link:hover .text-link { text-decoration: underline; text-underline-offset: .2em; }
+}
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .work-grid, .work-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .work-heading { align-items: start; }
+}
