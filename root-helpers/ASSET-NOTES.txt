@@ -1,0 +1,18 @@
+PIECORN IT — TRANSPARENT PNG AND HERO PREVIEW
+
+REALISTIC LAPTOP REVISION
+The hero now includes an aluminium-style deck, keyboard, trackpad, camera detail, layered screen reflection and a subtle device movement. The screen has a looping business-site scroll, animated cursor and button feedback. Pause/resume is available in Bangla and English, and reduced-motion preferences disable the animation. The exact label 'বাংলাদেশ / BANGLADESH' has been removed. Browser checks passed at 320, 375, 600, 768 and 1440px: no horizontal overflow and no laptop/caption overlap. The pause/resume control was checked against the actual CSS animation state. All 28 route and inquiry tests passed.
+
+Final logo: website/worker/assets/piecorn-logo-transparent.png
+Original reference retained: website/worker/assets/piecorn-logo.jpg
+PNG validation: RGBA, 1254 x 1254 pixels, alpha range 0–255 (actual transparency).
+Created with the built-in ImageGen tool using the supplied original logo.
+
+Prompt used:
+Use case: background-extraction. Edit target: the supplied Piecorn IT Solutions logo photograph. Remove the cream paper background completely and return a clean transparent PNG containing the full original logo lockup: the navy pi-style emblem, exact word 'Piecorn', exact cyan tagline 'IT SOLUTIONS'. Preserve the emblem geometry, type shapes, alignment, navy and cyan colors precisely. Flatten paper lighting and texture into clean solid logo colors with sharp antialiased edges. No redesign, no added elements, no mockup, no shadows, no glow. Center complete lockup with modest transparent padding; actual alpha transparency everywhere outside lettering and emblem including their internal holes. Output a square high-resolution transparent asset.
+
+Website usage:
+The header and footer now use the PNG emblem, clipped through CSS, alongside the existing brand text. The hero no longer displays a large logo image. It displays an original HTML/CSS laptop with a fictional business consulting website concept. The interior architectural illustration is inline SVG. It is clearly labeled a concept preview, not a client project. This native preview remains sharp at different sizes and is editable in worker/index.js and worker/laptop.css.
+
+Verification:
+All 28 localized pages, links and inquiry tests passed after the change. The updated homepage has no horizontal overflow at 320, 375, 768 or 1440 pixel widths. PNG branding and the laptop preview were visually inspected in the local browser. Reduced-motion preferences disable the entry animation.
