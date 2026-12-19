@@ -1,0 +1,76 @@
+PIECORN IT — WEBSITE HANDOFF
+
+APPROVED MONTHLY PRICES
+Business Launch: BDT 5,000/month (LAUNCH).
+Business Growth: BDT 10,000/month (GROW).
+AI & Workflow Automation: BDT 15,000/month (LAUNCH, as requested).
+These approved monthly amounts supersede the original custom-quote placeholders on the packages page. Prices and badges can be edited in monthlyPackages in website/worker/content.js. Individual custom service inquiries remain available separately.
+
+CURRENT ALL-PAGE UPDATE
+All project files now live under D:\Piecorn IT Web site. Editable source is in website\; the portable source package is website-source.zip. All interior pages now share the modern navy/teal page header, breadcrumbs, form controls and animation system. Packages, portfolio, articles, privacy and contact have dedicated responsive styling. START-PREVIEW.cmd builds and starts the local website; BUILD-AND-TEST.cmd runs validation. The local server now has its own persistent SQLite inquiry store, so the old limitation about an unavailable local form below no longer applies. Email credentials are still optional and unconfigured. See README.md and VERIFICATION.txt in this folder for current usage and test results.
+
+DESIGN REVISION
+The current version uses a restrained brand-led homepage, a service index with clear content hierarchy, revised Bangla copy, simpler buttons and borders, and short scroll reveals. The simulated hero dashboard, floating chips and decorative rings have been removed from page markup. The supplied Piecorn JPEG remains the brand asset. Hosted homepage and services were visually reviewed at the browser's narrow viewport; the mobile menu and BN-to-EN page switch were checked successfully. Functional checks continue to pass. These checks supersede the initial browser-access limitation below for the reviewed pages, but are not an exhaustive cross-device audit.
+
+Preview: https://piecorn-it-business.rightgecko64.chatgpt.site
+Bangla: /bn/    English: /en/
+The Sites deployment is private to its owner. This does not replace the existing piecornit.com website or change its DNS.
+
+IMPLEMENTATION
+Cloudflare Worker ES module on the supported Sites hosting stack, with D1 storage. It uses server-rendered HTML and dependency-free browser JavaScript. It is not a Next.js build. No dependency installation is required for the application.
+
+CONTENTS
+28 localized pages: home, services overview, four service detail pages, solutions, portfolio, about, resources, two article pages, contact, privacy. Both customer journeys lead to relevant solution cards and forms with stage and service preselected. All displayed portfolio projects are concept demos; no client identities or performance claims are fabricated.
+
+EDITING
+worker/content.js: service descriptions, scope, target audience, required inputs and resource articles. Each translated field uses [Bangla, English].
+worker/index.js: page templates, packages, demo projects, privacy copy, official Facebook link and canonical production origin.
+worker/style.css: typography, responsive layout and theme.
+worker/app.js: language-aware inquiry UI, menu, prefills and analytics events.
+The documented content structure is the editing interface; no separate CMS/admin UI is included.
+
+BUILD AND CHECK
+Use Node.js 24 or newer.
+  node scripts/build.mjs
+  node scripts/validate-artifact.mjs
+  node scripts/test.mjs
+The test uses Node's SQLite module and verifies all localized routes, internal links, metadata, server validation, honeypot rejection, consent, successful database insertion, rate limiting and 404 behavior.
+  node scripts/preview.mjs
+starts an HTTP preview at http://localhost:4173. This lightweight preview does not attach a local D1 database, so its form deliberately returns a temporary-unavailable error. Use the test suite for database integration checks, or a Cloudflare local runtime with the migrations applied for a fully persistent local preview.
+
+INQUIRY STORAGE
+.openai/hosting.json binds D1 as DB. Ordered schema migrations are in drizzle/ and are included in the deployment archive. The server has no public inquiry-list endpoint. Retrieve inquiries through authorized database tooling; the owner must manage access. Successful requests receive a PC- reference.
+Spam controls: hidden honeypot, submission timing, same-origin checks and a database-backed limit of five validated submissions per hourly IP-hash bucket. A dedicated CAPTCHA is not configured. Retention cleanup runs opportunistically after successful requests: expired rate limits and inquiries older than 365 days are deleted. Arrange scheduled cleanup if a strict deletion deadline is required.
+
+EMAIL NOTIFICATIONS
+Optional Resend integration is implemented. Configure these SERVER runtime secrets/settings:
+  RESEND_API_KEY
+  BUSINESS_EMAIL
+  FROM_EMAIL (a verified sender)
+Never put secrets in browser JavaScript or source control. Without all three, the inquiry is stored and no email is attempted. Email failure does not discard the inquiry; failures are logged. There is no automatic retry queue, so inspect delivery logs and database records operationally.
+
+ANALYTICS
+Prepared browser dataLayer events:
+  consultation_click
+  quote_click
+  inquiry_success
+Events include language; click events also include destination. No analytics network tracking is active. Supply an approved analytics/tag-manager ID and consent requirements before connecting a tracking provider.
+
+BUSINESS DETAILS NEEDED
+Provide the approved business email, public phone/WhatsApp number, optional booking URL, sender domain, team photos and bios, and approved client work. These are not invented or publicly displayed as placeholders. Public phone/email/booking buttons require adding the approved values to the page templates. Prices remain custom quotes.
+
+DOMAIN / PUBLIC LAUNCH
+Review the private Site first. Then configure public access and custom-domain hosting for piecornit.com using the platform's supported domain settings and its exact DNS instructions. Check existing DNS and email records before changing them. Canonical URLs, hreflang, sitemap and robots currently target https://piecornit.com; adjust the origin constant if the final production domain differs.
+
+PRIVACY / OPERATIONS
+Review the bilingual privacy policy against your final operating practices before public launch. Google Fonts is an external font request. The current policy describes inquiry processing and the inactive analytics integration. The form enforces consent before saving, although the database does not have a separate consent timestamp field; created_at records submission time. Add a versioned consent audit field if required for your operations.
+
+DEPLOYMENT CONFIRMATION
+Sites reported deployment succeeded. The hosted preview requires the owner's ChatGPT sign-in. The browser used for verification had no authenticated session, so it reached the sign-in gate rather than the website itself. Sign in with the owning account to review the preview.
+
+VERIFICATION LIMITS
+Automated functional checks passed. Local browser access failed in this environment, so visual mobile interaction QA was not initially verified. Do not treat automated routing checks as equivalent to mobile visual testing. Check mobile menu, language switching, form focus/error states, layouts and the hosted form before opening the site to customers. A test submission creates a real stored record in the hosted environment; use clearly labeled test details.
+
+ORDER / CMS UPDATE — 2026-12-11
+See ADMIN-GUIDE.md. New D1-backed orders, protected admin panel, dynamic service/package/work/article/page/FAQ/settings publishing. Payment gateway and live email sending are not configured. Site retains owner-private preview audience.
+

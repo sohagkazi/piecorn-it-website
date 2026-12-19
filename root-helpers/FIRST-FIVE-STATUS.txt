@@ -1,0 +1,26 @@
+PIECORN IT — প্রথম পাঁচটি উন্নয়ন
+
+ফোন ও WhatsApp: 01322-088080 (+8801322088080)
+ইমেইল: piecornitsolutions@gmail.com
+
+১. প্যাকেজের সুবিধা ও শর্ত
+পর্যালোচনার খসড়া: website/docs/PACKAGE-DRAFT-REVIEW.md
+আপনার অনুমোদন ছাড়া নতুন কোনো নির্দিষ্ট পরিমাণ, সেটআপ ফি, মেয়াদ বা বাতিলের নিয়ম পাবলিক সাইটে প্রতিশ্রুতি হিসেবে প্রকাশ করা হয়নি। প্যাকেজ কার্ডে প্রস্তাবনায় কী কী নিশ্চিত হবে তা খোলা যায়। অনুমোদিত মাসিক মূল্য অপরিবর্তিত।
+
+২. বাস্তব কাজের নমুনা
+অনুমোদিত বাস্তব কাজের উপকরণ এখনো পাওয়া যায়নি। বানানো ক্লায়েন্ট বা ফলাফল প্রকাশ করা হয়নি। তিনটি স্পষ্টভাবে চিহ্নিত ডেমো এখন আলাদা বিবরণসহ দেখা যায়। কী পাঠাতে হবে: website/docs/REAL-PROJECT-CHECKLIST.md
+
+৩. সরাসরি যোগাযোগ
+ফোন, WhatsApp ও সঠিক ইমেইল যুক্ত। মোবাইলে স্থির contact bar আছে। সাড়া দেওয়ার নির্দিষ্ট সময়সীমা না পাওয়ায় কোনো সময়ের প্রতিশ্রুতি দেওয়া হয়নি।
+
+৪. ছোট ফর্ম ও প্যাকেজ নির্বাচন
+নাম, ফোন, সার্ভিস ও সংক্ষিপ্ত বিবরণ প্রধান। বাড়তি তথ্য ঐচ্ছিক। প্যাকেজের নাম/মাসিক মূল্য ফর্মে থাকে; সার্ভার নিজে সঠিক মূল্য সংরক্ষণ করে। একই submission পুনরায় পাঠালে নতুন লিড হয় না। সম্মতির সময় রেকর্ড হয়।
+
+৫. লিড নোটিফিকেশন
+লিড ও notification job একসঙ্গে সংরক্ষণ হয়। ব্যর্থ হলে পুনরায় পাঠানোর queue, provider idempotency এবং অনুমোদিত owner operation প্রস্তুত। বাস্তব ইমেইল পাঠানো এখনো চালু নয়: RESEND_API_KEY এবং FROM_EMAIL (verified sender) লাগবে। নোটিফিকেশনের গন্তব্য piecornitsolutions@gmail.com সেট করা আছে।
+কোনো password/API key চ্যাটে বা source code-এ দেবেন না। Sites-এর server-secret settings-এ সেট করতে হবে। বিস্তারিত: website/docs/LEAD-NOTIFICATIONS.md
+
+ফাইল
+সর্বশেষ কোড website ফোল্ডারে। সব ডকুমেন্ট website/docs-এ। website-source.zip-এ portable source আছে; local inquiry database ও Git metadata নেই। START-PREVIEW.cmd দিয়ে স্থানীয় সাইট চালানো যায়।
+
+অনলাইন আপডেট প্রকাশিত: https://piecorn-it-business.rightgecko64.chatgpt.site । প্রকাশিত source revision: f26475bc2a4321fa7dcc48d4576e970e41b18057 । লাইভ ইমেইল sending API key/verified sender এখনো কনফিগার হয়নি।

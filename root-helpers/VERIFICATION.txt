@@ -1,0 +1,55 @@
+PIECORN IT — ALL-PAGE DESIGN CHECK
+
+Source location: D:\Piecorn IT Web site\website
+
+PASS — build, ESM artifact validation and client JavaScript syntax.
+PASS — 28 localized routes and their internal links, canonical metadata, database submission, validation, consent, honeypot, rate limit and 404.
+PASS — browser layout overflow check on all 28 Bangla/English routes at 375px viewport width.
+PASS — browser layout overflow check on all 14 Bangla routes at 320px, 768px and 1440px viewport widths.
+PASS — package quote preselects service=web and stage=new in the contact form.
+PASS — local browser form submission returned a PC- reference and a visible Bangla success message. The clearly labeled local QA record stays in the local database only and is excluded from the source archive.
+
+Visual spot checks: phone package page and contact form; desktop portfolio. This is responsive browser verification, not testing on every physical device or browser.
+
+Reduced-motion styles disable animated decorative backgrounds, entry animations and scroll transforms. Fine-pointer-only hover effects do not run on touch-only phones. The page remains navigable without animation.
+
+Local form database: website\.local\inquiries.sqlite
+Hosted database: separate platform D1 binding DB.
+Use START-PREVIEW.cmd to start the local server. Do not open the Worker source or generated index.js directly as a webpage.
+
+PNG/LAPTOP UPDATE: transparent RGBA PNG verified (alpha 0-255); responsive laptop hero checked at 320, 375, 768 and 1440px without horizontal overflow. All-page update and PNG/laptop hero published successfully to the existing private Site. Source commit: 5439a2c91578166c8fdb296a789304a3f2cf0332.
+
+REALISTIC LAPTOP: country label removed; keyboard, trackpad, glass reflections and screen scrolling added. Pause/resume confirmed in browser. Checked 320, 375, 600, 768 and 1440px: no horizontal overflow or laptop/caption overlap. Deployment succeeded; live page confirmed country label absent, keyboard present and pause control present. Commit 8c23c29fc535560f25fafb28dcda2b69020e493a.
+
+2026-12-11 Orders and CMS update: production deployment succeeded, environment revision 2. Hosted D1 tables verified: cms_content, orders, inquiries, notification_outbox, rate_limits. Hosted owner admin and content panel opened successfully. Local browser verified order submission -> admin details, CMS publish -> public service and 390px mobile layouts. npm test and npm run validate passed. Source commit eab780972dcbcf46a6f4a918b9865b8634a4a6b2. Local test records were not copied to hosted D1 or distributed ZIP.
+
+
+Modern design refinement: shared public-page styles, mobile forms, pricing-card contrast, admin tabs/editor styling, reduced-motion support and progressive page transitions. Functional test suite and ESM validation passed. Desktop pricing and 390px admin layouts visually checked. Source: 9313748759d254ae15ca0017904e4574ce36a29d.
+
+
+Loading update: HTML 104690 -> 22898 bytes; logo PNG 421204 -> 31021 bytes. Versioned cached CSS/JS/PNG, ETag/304, deferred public JS, nonblocking font CSS, animated logo with DOM-ready removal and safety timeout. Public Admin links removed; direct protected admin retained. Full tests and artifact validation passed. Details: website/docs/PERFORMANCE.md. Commit 47f7aff50f764a4d1ed92a4894d98fe441b436c5.
+
+
+Premium typography/navigation update: Hind Siliguri (Bangla), Manrope (Latin), explicit Home link with active state, refined framed header, responsive two-column mobile menu, improved editorial type scale and spacing across public pages. Desktop Bangla/English and 390px mobile Home menu visually verified. Full test suite and artifact validation passed. CMS About description remains in hosted D1. Public Admin links remain absent. Commit e06a7f906c549e4ba80c8e041a2b5a5095efdf29.
+
+
+Editorial update: direct homepage and contact copy, localized Bengali service names and feature lists, specific service descriptions in both languages, reduced slogan repetition, lighter Bengali heading weights and quieter decorative type. Home link and private admin controls retained. Full functional/performance checks and artifact validation passed; revised homepage visually checked. Commit 2d6fa6a16ff3523b9e6c28b9a72451d04b38f311.
+
+
+Banner slogan update: TRANSFORMING YOUR DIGITAL PRESENCE is the main headline on both localized homepages, using Latin typography and responsive sizing. Full tests and artifact validation passed. Commit 0466d4e30e5e4223013fd41cf966087edb4c1845.
+
+
+Bilingual slogan correction: Bangla homepage uses Bangla slogan and typography; English homepage retains TRANSFORMING YOUR DIGITAL PRESENCE. Both rendered headings and lang attributes verified. Artifact validation passed. Commit c16ffb01a6a8ee35353a4eb0f94135e4460d85fa.
+
+
+Entrepreneur journey update: responsive task-based service finder with dynamic related monthly package prices, homepage price overview, package anchor links, clear post-request steps and cost/terms guidance. No extra dependencies. Full functional/performance tests and artifact validation passed; desktop selection update and 390px mobile cards visually checked; package anchor targets verified. Existing bilingual slogan and hidden public Admin link retained. Commit b92859776b457bb0dd31d6920542f69d5ce75295.
+
+
+Studio visual redesign: light porcelain hero, ink/mint palette, dark laptop showcase, dark task selector with clear selected states, refined service/pricing cards, light interior page heads, improved forms, dark footer and responsive spacing. Desktop home/footer and 390px solutions page visually checked. All functional/performance tests and artifact validation passed. Bengali/English slogans, Home navigation, logo loader and protected admin preserved. Commit d333a64efdf523a616320e35760d71f9725019d3.
+
+
+Laptop hover update: pointer-following 3D tilt, spotlight sheen, tag parallax and laptop lift; smooth reset on leave/cancel; disabled on pause/reduced-motion/coarse pointer. Browser verified active tilt/shine, zeroed reset and paused inactive state. Shared page component styling and admin ink/mint palette aligned. Full functional/performance suite and artifact validation passed. Commit 1363097e5b8f8710e240e1a55e8713c5fba2274a.
+
+
+Mobile touch and layout review: 36 standard localized public pages plus admin reviewed at 390px and 320px (74 width checks), no horizontal document overflow. Mobile tap pulse and explicit tap button verified, automatic settle and pause tested. Scroll gestures excluded by passive pointer handling. Corrected small-screen WhatsApp label duplication, improved bottom bar, touch targets, headings and form spacing. Physical Android/iOS hardware not tested. Full test suite and artifact validation passed. Details: website/docs/MOBILE-QA.md. Commit 444b2ebc3249579b76f93ea139f8a7bbeeb066ff.
+
