@@ -13,8 +13,26 @@ for(const el of document.querySelectorAll('.service-card,.brand-editorial')){
  el.addEventListener('pointerleave',reset);el.addEventListener('pointercancel',reset);reduced.addEventListener('change',reset);finePointer.addEventListener('change',reset);el.querySelector('.preview-motion-toggle')?.addEventListener('click',reset)
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('nav').classList.remove('open');$('[data-menu]').setAttribute('aria-expanded','false')}});
-document.querySelector('[data-menu]').onclick=()=>{const n=$('nav');n.classList.toggle('open');$('[data-menu]').setAttribute('aria-expanded',n.classList.contains('open'))};
+const primaryNav = $('#primary-nav');
+const menuButton = $('[data-menu]');
+function setMenu(open) {
+ primaryNav.classList.toggle('open', open);
+ menuButton.setAttribute('aria-expanded', String(open));
+ menuButton.setAttribute('aria-label', open ? t('মেনু বন্ধ করুন', 'Close menu') : t('মেনু খুলুন', 'Open menu'));
+}
+menuButton.addEventListener('click', () => setMenu(!primaryNav.classList.contains('open')));
+document.addEventListener('keydown', event => {
+ if (event.key === 'Escape' && primaryNav.classList.contains('open')) {
+  setMenu(false);
+  menuButton.focus();
+ }
+});
+primaryNav.addEventListener('click', event => {
+ if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('pointerdown', event => {
+ if (!header.contains(event.target) && primaryNav.classList.contains('open')) setMenu(false);
+}, {passive: true});
 document.querySelectorAll('[data-event]').forEach(a=>a.onclick=()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:a.dataset.event,language:lang?'en':'bn',destination:a.href})});
 // Tap feedback never captures the pointer or prevents page scrolling.
 const touchPreview=document.querySelector('.brand-editorial');
