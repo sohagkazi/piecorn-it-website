@@ -1,0 +1,29 @@
+/* One set of swatches for the public site, admin and both chat windows. */
+:root {
+  color-scheme: light;
+  --midnight: #07162d;
+  --abyss: #050f22;
+  --navy-panel: radial-gradient(ellipse at 105% 0%, #125363 0%, transparent 58%),
+                linear-gradient(124deg, #0a1934 8%, #142e5b);
+  --on-navy: #d3e2f6;
+  --on-navy-muted: #afc5e1;
+  --dark-rule: #a1cff438;
+  --ice: #80f3e4;
+  --aqua: #54e3d1;
+  --lagoon: #006962;
+  --sea-glass: #e0faf5;
+  --sapphire: #244dca;
+  --sapphire-hover: #14399f;
+  --mist: #edf3ff;
+  --quality-ink: #0d203f;
+  --quality-muted: #405472;
+  --quality-accent: #1b47bc;
+  --quality-line: #d7e2ef;
+  --quality-paper: #f5f8fd;
+  --field-line: #abbdda;
+  --field-focus: 0 0 0 4px #2453cc20;
+  --lift: 0 16px 42px #122e6012;
+  --blue-button: linear-gradient(125deg, #2a57d7, #243fb2);
+  --aqua-button: linear-gradient(115deg, #86f4df, #4adbe1);
+}
+::selection { color: var(--midnight); background: #9df3e7; }

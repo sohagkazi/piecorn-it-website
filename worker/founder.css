@@ -2,8 +2,8 @@
 .founder-start {
   position: relative;
   background:
-    radial-gradient(ellipse at 5% 0%, #24468970, transparent 60%),
-    radial-gradient(ellipse at 97% 90%, #13567d58, transparent 54%),
+    radial-gradient(ellipse at 5% 0%, #244e9d75, transparent 60%),
+    radial-gradient(ellipse at 97% 90%, #08645d70, transparent 54%),
     var(--midnight);
   color: var(--on-navy);
 }
@@ -33,16 +33,16 @@
   gap: 17px;
   width: 100%;
   padding: 21px 23px;
-  border: 1px solid #435b81;
+  border: 1px solid #466486;
   border-radius: 16px;
-  background: linear-gradient(110deg, #203759, #172b4e);
+  background: linear-gradient(110deg, #19355a, #132b4b);
   color: #f7faff;
   box-shadow: inset 0 1px #ffffff09;
   transition: border-color .2s, box-shadow .2s, background-color .2s;
 }
 .founder-choice > span:nth-child(2) { min-width: 0; }
 .founder-choice strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.55; }
-.founder-choice small { display: block; margin-top: 4px; color: #c0cfea; font-size: 15px; line-height: 1.65; }
+.founder-choice small { display: block; margin-top: 4px; color: #c9d9ee; font-size: 15px; line-height: 1.65; }
 .founder-choice-icon, .choice-check {
   display: grid;
   place-items: center;
@@ -55,8 +55,8 @@
   border-radius: 13px;
   font: 500 26px/1 var(--font-latin);
   color: var(--ice);
-  background: #29496e;
-  box-shadow: inset 0 0 0 1px #a0dfff22;
+  background: #214866;
+  box-shadow: inset 0 0 0 1px #6bebdd35;
 }
 .choice-check {
   margin-inline-start: auto;
@@ -67,25 +67,25 @@
   font-size: 15px;
   font-weight: 700;
   color: #fff;
-  background: var(--sapphire);
+  background: var(--lagoon);
 }
 @media (hover:hover) {
   .founder-choice[aria-pressed=false]:hover {
-    border-color: #83bbef;
-    background: linear-gradient(110deg, #284571, #1c355e);
+    border-color: #78e6dc;
+    background: linear-gradient(110deg, #204567, #183756);
   }
 }
 .founder-choice[aria-pressed=true] {
-  background: linear-gradient(110deg, #f6fcff, #d6eeff);
-  border-color: #a1e1ff;
+  background: linear-gradient(110deg, #edfffc, #b9f4eb);
+  border-color: var(--ice);
   color: var(--quality-ink);
-  box-shadow: inset 4px 0 #53cdff, 0 8px 24px #02092125;
+  box-shadow: inset 4px 0 #36d1c0, 0 8px 24px #02092125;
 }
-.founder-choice[aria-pressed=true] small { color: #3b526e; }
+.founder-choice[aria-pressed=true] small { color: #204e5b; }
 .founder-choice[aria-pressed=true] .founder-choice-icon {
-  background: var(--sapphire);
+  background: var(--lagoon);
   color: #fff;
-  box-shadow: 0 5px 14px #164fc932;
+  box-shadow: 0 5px 14px #066e7c30;
 }
 .founder-choice[aria-pressed=true] .choice-check { opacity: 1; }
 .founder-choice:focus-visible, .founder-reassurance a:focus-visible {
@@ -102,7 +102,7 @@
 }
 .founder-answer[hidden] { display: none; }
 .founder-answer:not([hidden]) + .founder-answer:not([hidden]) { margin-top: 32px; }
-.founder-answer > .eyebrow { color: var(--sapphire); margin: 0 0 12px; font-weight: 600; }
+.founder-results .founder-answer > .eyebrow { color: var(--sapphire); margin: 0 0 12px; font-weight: 600; }
 .founder-answer h3 {
   font-size: clamp(25px, 2.3vw, 30px);
   line-height: 1.45;
@@ -139,7 +139,7 @@
   grid-row: 1 / 3;
   font-size: clamp(26px, 2.3vw, 32px);
   font-weight: 700;
-  color: #183fbd;
+  color: var(--quality-accent);
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
@@ -147,7 +147,7 @@
 .founder-answer > .founder-quote { padding: 14px 0 20px; }
 .founder-answer .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 .founder-answer .text-link { color: var(--quality-accent); }
-.founder-note, .founder-answer > .founder-note { font-size: 14px; line-height: 1.8; color: #50617b; margin: 18px 0 0; }
+.founder-note, .founder-answer > .founder-note { font-size: 14px; line-height: 1.8; color: var(--quality-muted); margin: 18px 0 0; }
 .founder-reassurance {
   display: flex;
   flex-wrap: wrap;
@@ -163,7 +163,7 @@
 .founder-reassurance a:hover { color: #fff; }
 
 /* Monthly plan links mirror the plan detail page. */
-.founder-packages { background: var(--quality-paper); }
+.founder-packages { background: linear-gradient(180deg, #eaf4fb, white 62%); }
 .founder-package-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .founder-package {
   display: flex;
@@ -178,11 +178,12 @@
   transition: transform .25s, border-color .25s;
 }
 .founder-package > span:first-child { font: 650 17px/1.6 var(--font-latin); }
-.founder-package > strong { font-size: clamp(30px, 3vw, 40px); line-height: 1.3; font-weight: 600; }
+.founder-package > strong { color: var(--quality-accent); font-size: clamp(30px, 3vw, 40px); line-height: 1.3; font-weight: 600; }
 .founder-package .text-link { font-size: 15px; font-weight: 500; margin-top: auto; }
 .founder-package:nth-child(2) { background: var(--navy-panel); border-color: #304f91; color: #fff; }
+.founder-package:nth-child(2) > strong { color: var(--ice); }
 .founder-package:nth-child(2) small { color: var(--on-navy); }
-.founder-package:nth-child(2) .text-link { color: var(--ice); }
+.founder-package:nth-child(2) .text-link, .founder-package:nth-child(2):hover .text-link { color: var(--ice); }
 .founder-package:hover { transform: translateY(-4px); border-color: #779eec; box-shadow: 0 16px 35px #122a6810; }
 .founder-next { margin-top: 50px; padding: 34px; background: #fff; border: 1px solid var(--quality-line); border-radius: 18px; }
 .founder-next h3 { font-size: 22px; line-height: 1.7; margin: 0 0 20px; color: var(--quality-ink); }
