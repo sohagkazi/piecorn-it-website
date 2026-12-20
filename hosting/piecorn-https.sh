@@ -63,8 +63,16 @@ if [[ -s installed && "$(cat installed)" = "$fingerprint" ]]; then
   status 'No installation required'
   exit 0
 fi
-if ! command -v uapi >/dev/null; then
-  status 'Use cPanel Installation. Local UAPI not available.'
+# A manually installed certificate also counts. Do not reinstall it every day.
+cp "$cert" latest-certificate.txt
+if served=$(openssl s_client -connect "$domain:443" -servername "$domain" </dev/null 2>/dev/null |
+    openssl x509 -noout -fingerprint -sha256) && [[ "$served" = "$fingerprint" ]]; then
+  echo "$fingerprint" >installed
+  status 'Matching certificate already live'
+  exit 0
+fi
+if ! command -v uapi >/dev/null || [[ ! -x /usr/local/cpanel/cpanel ]]; then
+  status 'New certificate ready. Use cPanel Installation with latest-certificate.txt.'
   exit 1
 fi
 # cPanel matches the existing key. No secret is passed in command arguments.
