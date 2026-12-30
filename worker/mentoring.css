@@ -1,0 +1,75 @@
+/* Entrepreneur program */
+.program-strip{padding-block:clamp(24px,4vw,56px)}
+.wrap .program-strip{width:100%;padding-top:0}
+.program-promo,.program-intro{background:radial-gradient(ellipse at 90% 24%,#13505e 0%,transparent 52%),linear-gradient(125deg,#071730,#112c57);color:white;isolation:isolate;position:relative;overflow:hidden}
+.program-promo{grid-column:1/-1;border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:center;padding:clamp(26px,4.3vw,56px);box-shadow:0 20px 44px -30px #0d2d6480}
+.program-promo:before,.program-intro:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 100% 120%,transparent 0 24px,#91fff210 25px 26px);mask-image:linear-gradient(90deg,transparent 22%,#000)}
+main .program-label{display:block;color:var(--ice);margin:0;font-weight:600;font-size:clamp(16px,1.4vw,19px);line-height:1.6}
+html[lang] main .program-promo h2,html[lang] main .program-intro h1{margin:.3em 0 .45em;line-height:1.32;color:#fff;font-size:clamp(28px,3vw,43px);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.program-promo-side{padding-inline-start:clamp(24px,4vw,62px);border-inline-start:1px solid #b9e6ff40;display:grid;align-content:center;gap:20px}
+.program-points{list-style:none;padding:0;display:grid;gap:10px;margin:0}
+.program-promo .program-points{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+main .program-points li{display:flex;align-items:baseline;gap:10px;line-height:1.6;margin:0;font-size:16px}
+main .program-promo .program-points li,main .program-promo p{color:#e3f4ff}
+.program-points li:before{content:"✓";color:var(--lagoon);font-weight:700;font-family:system-ui}
+.program-promo .program-points li:before{color:var(--ice)}
+.program-fee{display:grid;gap:3px;font-size:15px;line-height:1.55}
+.program-fee b{font-size:clamp(32px,3.3vw,46px);letter-spacing:-.02em;line-height:1.25;color:inherit}
+main .program-promo .btn.program-cta,main .program-intro .btn.program-cta{background:var(--aqua-button);color:var(--midnight);box-shadow:none;border:0}
+main .program-cta{gap:16px;display:inline-flex;justify-content:center;align-items:center;white-space:normal}
+.program-cta span{font-size:1.25em;transition:transform .25s}
+.program-cta:hover span{transform:translateX(3px)}
+.program-intro .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.9fr);align-items:center;gap:7%;padding-block:clamp(42px,5.6vw,86px)}
+.program-back{display:inline-flex;align-items:center;color:#ccddfa;margin-bottom:25px;font-size:15px;gap:8px;text-decoration:none}
+.program-back:hover{color:white;text-decoration:underline}
+html[lang] main .program-intro h1{font-size:clamp(35px,4.6vw,65px);max-width:15em;margin-block:12px 18px}
+html[lang] main .program-intro .program-summary{color:#dfebff;font-size:clamp(17px,1.45vw,20px);line-height:1.77;margin:0;max-width:56ch}
+.program-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px 35px;margin-top:30px}
+.program-actions .program-fee b{font-size:31px}
+.member-art{perspective:1100px;padding:15px 8px;animation:program-entry .7s ease-out}
+.member-face{position:relative;isolation:isolate;overflow:hidden;width:min(100%,455px);margin:auto;aspect-ratio:1.64;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:7%;border:1px solid #abf5eeab;border-radius:clamp(18px,2vw,30px);background:radial-gradient(ellipse at 105% 98%,#138c94,transparent 62%),linear-gradient(128deg,#244789,#091b45 68%);box-shadow:0 37px 48px -18px #01091fd6,0 4px 0 #86dace65,inset 0 1px 2px #fff6;transform:rotateY(-10deg) rotateZ(6deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.member-face svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;color:#87f7e38c}
+.member-face:after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;transform:skew(-20deg) translateX(-180%);background:linear-gradient(90deg,transparent,#ffffff29,transparent);animation:program-shine 8s ease infinite;pointer-events:none}
+.member-art:is(:hover,:active) .member-face{transform:rotateY(0) rotateZ(0) translateY(-6px)}
+.member-brand{display:flex;align-items:center;font:700 clamp(19px,2vw,28px) system-ui;gap:7px;letter-spacing:-1px}
+.member-brand img{width:1.36em;height:1.36em;object-fit:contain;filter:brightness(0) invert(1)}
+.member-type{display:flex;flex-direction:column;width:100%;align-self:flex-end;color:white;font-size:clamp(22px,2.2vw,32px);font-weight:600;line-height:1.35}
+.member-type small{font-size:.6em;color:var(--ice);font-weight:500}
+.member-sample{font-size:12px;letter-spacing:.06em;color:#e1fbff;border:1px solid #fff5;border-radius:20px;padding:3px 12px;background:#0b234a}
+.program-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,33%);align-items:start;gap:7%;padding-block:clamp(42px,6vw,88px)}
+.program-list ol{list-style:none;margin:28px 0 0;padding:0;border-bottom:1px solid var(--quality-line)}
+.program-list li{padding:22px 0;display:flex;gap:clamp(12px,2vw,24px);align-items:flex-start;border-top:1px solid var(--quality-line);margin:0}
+.program-list li>span{display:grid;place-items:center;color:#1843ad;background:var(--mist);border-radius:50%;font-weight:600;font-size:16px;flex:0 0 44px;aspect-ratio:1;transition:background .25s,color .25s}
+.program-list li:hover>span{color:#fff;background:#1744b0}
+html[lang] .program-list h3{margin:0 0 4px;font-size:clamp(19px,1.7vw,23px);line-height:1.55;color:var(--quality-ink)}
+html[lang] .program-list h2,html[lang] .program-end h2{margin:0 0 10px;font-size:clamp(26px,2.6vw,36px);line-height:1.4;color:var(--quality-ink)}
+html[lang] .program-list p,html[lang] .program-ticket p{font-size:17px;line-height:1.75;color:var(--quality-muted);margin:0}
+.program-ticket{padding:clamp(22px,2.2vw,34px);border:1px solid var(--quality-line);border-radius:22px;background:#fff;box-shadow:var(--lift);display:grid;gap:22px}
+.program-ticket .program-fee{color:var(--sapphire);border-bottom:1px solid var(--quality-line);padding-bottom:18px}
+.program-ticket .program-cta{width:100%}
+.program-social{text-align:center;color:var(--sapphire);font-size:15px}
+.program-terms{padding:20px 22px;background:#edf5fc;border-radius:14px;margin-top:18px;border-left:3px solid #277e85;color:#143666;font-size:15px;line-height:1.75}
+html[lang] .program-terms p{margin:5px 0 0;color:#243e60;font-size:15px;line-height:1.8}
+.program-end{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;border-top:1px solid var(--quality-line);padding-block:42px 55px}
+#order-form select{max-width:100%;min-width:0;text-overflow:ellipsis}
+#order-form,#order-form label,.order-layout>*,.program-list li>div{min-width:0;overflow-wrap:anywhere}
+.program-promo,.program-content,.program-intro{overflow-wrap:anywhere}
+@media(min-width:951px) and (min-height:910px){.program-aside{position:sticky;top:118px}}
+@media(max-width:950px){.program-promo .program-points{grid-template-columns:1fr}.program-intro .wrap{gap:26px}.program-content{gap:30px}.program-actions{gap:18px}}
+@media(max-width:760px){
+ .program-intro .wrap,.program-content,.program-promo{grid-template-columns:minmax(0,1fr);gap:32px}
+ .member-art{width:min(92%,390px);margin:0 auto}.member-face{transform:rotateZ(4deg)}
+ .program-promo-side{padding:18px 0 0;border:0;border-top:1px solid #b9e6ff40;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+ .program-promo{gap:18px;padding:24px}.program-promo .program-cta{flex:1 1 auto}
+ .program-list li>span{flex-basis:35px;font-size:14px}.program-back{margin-bottom:15px}
+ .program-actions .program-fee{order:-1}.program-actions .program-cta{flex:1 1 auto}
+ .program-end .program-cta{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes program-entry{from{opacity:0;transform:translateY(12px)}}
+ @keyframes program-shine{0%,60%{transform:skew(-20deg) translateX(-180%)}90%,100%{transform:skew(-20deg) translateX(350%)}}
+}
+@media(prefers-reduced-motion:reduce){.member-art .member-face{transform:none;transition:none}}
+
+.member-brand .brand-symbol{transform:scale(.85);transform-origin:left center;margin-right:-6px}
+#order-fee-note strong{font-size:18px;color:#0e3667}

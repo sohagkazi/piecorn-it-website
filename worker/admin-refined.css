@@ -76,3 +76,19 @@ nav button.is-active:hover { color: white; background: var(--sapphire-hover); }
 .pc-alert-bar .secondary { background: white; color: var(--quality-ink); }
 .pc-alert-bar .secondary:hover { color: var(--quality-accent); background: var(--mist); }
 .pc-chat-compose button:hover, .pc-chat-primary:hover { background: var(--sapphire-hover); }
+
+.row{flex-wrap:wrap;overflow-wrap:anywhere}
+.row>div{min-width:0}
+.row .actions{align-items:center;gap:8px}
+button.secondary.danger{background:#fcebed;color:#982440}
+button.secondary.danger:hover{background:#fbd2dc;color:#841431}
+.view-service{display:inline-flex;align-items:center;min-height:44px;margin-right:8px;color:var(--quality-accent)}
+.benefit-row{padding:16px 20px;margin:12px 0;border:1px solid var(--quality-line);border-radius:16px;background:var(--quality-paper)}
+.benefit-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.benefit-pair label{margin-top:0}
+.benefit-pair textarea{min-height:88px}
+.benefit-editor{counter-reset:benefits;margin:26px 0}
+.benefit-row:before{counter-increment:benefits;content:counter(benefits,decimal-leading-zero);color:var(--lagoon);font-weight:700}
+@media(max-width:700px){.benefit-pair{grid-template-columns:minmax(0,1fr);gap:0}.benefit-row{padding:12px}.row .actions button{padding:10px 12px}}
+
+header{flex-wrap:wrap;gap:12px}header>div{margin-right:auto}header>div .muted{color:#d3e2f6}

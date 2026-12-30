@@ -29,3 +29,46 @@ assert.equal((await admin('content',{...service,revision:4,action:'archive'})).s
 const settings=catalog.items.find(x=>x.kind==='settings');assert.equal((await admin('content',{...settings,action:'publish',data:{...settings.data,heroTitleEn:'Custom homepage headline',email:'piecornitsolutions@gmail.com'}})).status,200);assert.match(await(await request('/en/')).text(),/Custom homepage headline/);
 assert.equal((await request('/api/orders')).status,405);assert.equal((await request('/api/admin/orders?id='+saved.id)).status,403);
 console.log('PASS: admin authentication, origin checks, CMS drafts/publish/archive, optimistic conflicts, dynamic routes, escaping, package authority, immutable order snapshot, idempotency, validation and private order details.');
+
+// Entrepreneur registration uses the catalog fee at submission. A removed
+// starter must stay hidden until explicitly restored and published.
+const program=catalog.items.find(x=>x.kind==='service'&&x.slug==='entrepreneur-support');
+assert.equal(program.data.fee,2000);
+const publicPage=async path=>(await request(path)).text();
+for(const lang of ['bn','en']){
+ const serviceUrl='/'+lang+'/services/'+program.slug;
+ for(const path of ['/','/services','/solutions'])assert.ok((await publicPage('/'+lang+path)).includes(serviceUrl));
+ assert.ok((await publicPage('/sitemap.xml')).includes(serviceUrl));
+ const page=await publicPage(serviceUrl);
+ assert.equal(page.match(/<li><span aria-hidden="true">/g).length,13);
+ assert.ok(page.includes(lang==='bn'?'সরকারি আবেদন ফি নয়':'not a government application fee'));
+ assert.ok(page.includes(lang==='bn'?'বিনামূল্যে দুইবার':'Two free document revisions'));
+ assert.ok(page.includes('"price":2000'));
+ const form=await publicPage('/'+lang+'/order?kind=service&item='+program.slug);
+ assert.match(form,/value="service\/entrepreneur-support" [^>]*selected>/);
+ assert.ok(form.includes(lang==='bn'?'৳২,০০০ এককালীন':'৳2,000 one-time'));
+}
+const registration={...order,kind:'service',slug:program.slug,submissionKey:crypto.randomUUID(),price:11};
+const submit=await request('/api/orders',registration);assert.equal(submit.status,201);
+const registrationId=(await submit.json()).id;
+const signup=()=>db.prepare('select * from orders where id=?').get(registrationId);
+assert.equal(signup().billing_period,'one_time');assert.equal(signup().price_amount,2000);
+const manage=(action,revision,data=program.data)=>admin('content',{...program,revision,action,data});
+assert.equal((await manage('publish',0,{...program.data,fee:-33})).status,400);
+assert.equal((await request('/api/admin/content',{...program,action:'delete'})).status,403);
+assert.equal((await manage('delete',0)).status,200);
+assert.equal((await request('/bn/services/'+program.slug)).status,404);
+assert.ok(!(await publicPage('/bn/')).includes(program.slug));
+assert.ok(!(await publicPage('/sitemap.xml')).includes(program.slug));
+assert.equal((await request('/api/orders',{...registration,submissionKey:crypto.randomUUID()})).status,400);
+assert.equal((await manage('restore',0)).status,409);
+assert.equal((await manage('restore',1)).status,200);
+assert.equal((await request('/bn/services/'+program.slug)).status,404);
+assert.equal((await manage('publish',2,{...program.data,fee:2300,featuresEn:'Review | <script>danger</script>'})).status,200);
+assert.match(await publicPage('/en/services/'+program.slug),/Review.*&lt;script&gt;/s);
+assert.equal(signup().price_amount,2000);assert.equal(JSON.parse(signup().item_snapshot).fee,2000);
+assert.equal((await admin('content',{...service,slug:'test-flat-fee',action:'publish',creating:true,data:{...service.data,fee:600}})).status,200);
+assert.match(await publicPage('/en/services/test-flat-fee'),/৳600/);
+assert.equal((await admin('content',{kind:'service',slug:'test-flat-fee',revision:1,action:'delete'})).status,200);
+assert.equal((await request('/en/services/test-flat-fee')).status,404);
+console.log('PASS: bilingual mentoring page, registration, 13 benefits, fixed pricing, service add/edit/trash/restore and order history.');
